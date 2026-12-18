@@ -1,0 +1,32 @@
+# Всё приложение одной командой: docker compose up -d --build
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    # Ограничиваем кэш базы: на сервере всего 2 ГБ памяти
+    command: ["--wiredTigerCacheSizeGB", "0.25"]
+    volumes:
+      - mongo-data:/data/db
+
+  server:
+    build: ./server
+    restart: unless-stopped
+    environment:
+      MONGO_URL: mongodb://mongo:27017/adrenalin
+      PORT: 3001
+      JWT_SECRET: ${JWT_SECRET:?Укажите JWT_SECRET в файле .env рядом с docker-compose.yml}
+      CLIENT_URL: ${CLIENT_URL:-http://localhost:8080}
+    depends_on:
+      - mongo
+
+  client:
+    build: ./client
+    restart: unless-stopped
+    depends_on:
+      - server
+    # Только для самого сервера: наружу сайт отдаёт Caddy по HTTPS
+    ports:
+      - "127.0.0.1:8080:80"
+
+volumes:
+  mongo-data:

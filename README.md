@@ -8,6 +8,7 @@ SPA-приложение с клиент-серверной архитектур
 
 **Frontend:** React, React Router, Redux Toolkit, Vite
 **Backend:** Node.js, Express, MongoDB + Mongoose, JWT, bcrypt
+**Деплой:** Docker Compose (MongoDB + API + nginx), Caddy с HTTPS на VPS
 
 ## Возможности
 
@@ -66,6 +67,26 @@ npm run dev               # http://localhost:5173
 |---|---|---|
 | Администратор | `admin@adrenalin.ru` | `admin123` |
 | Пользователь | `user@adrenalin.ru` | `user123` |
+
+## Деплой на сервер (Docker)
+
+Всё приложение поднимается одной командой: MongoDB, API на Express и фронтенд, собранный и отданный через nginx (он же проксирует `/api` на сервер).
+
+```bash
+git clone https://github.com/cushhy/adrenalin-diploma.git
+cd adrenalin-diploma
+cp .env.example .env          # заполните JWT_SECRET и CLIENT_URL
+docker compose up -d --build
+docker compose exec server node seed.js   # тестовые данные
+```
+
+Сайт откроется на `127.0.0.1:8080`, наружу его по HTTPS отдаёт Caddy:
+
+```
+diploma.example.ru {
+    reverse_proxy 127.0.0.1:8080
+}
+```
 
 ## REST API
 
