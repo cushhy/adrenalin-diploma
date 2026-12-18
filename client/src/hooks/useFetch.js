@@ -1,25 +1,32 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api';
 
+// Загружает данные по адресу и сам следит за состоянием «грузится / ошибка / готово».
+// Если path = null, ничего не загружает (нужно для формы «новая машина»).
 export function useFetch(path) {
-    const [data, setData] = useState(null);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(Boolean(path));
+  const [error, setError] = useState(null);
 
-    useEffect(() => {
-        let cancelled = false; // чтобы не обновлять состояние, если компонент уже ушёл со страницы
-        setLoading(true);
-        setError(null);
+  useEffect(() => {
+    if (!path) {
+      setLoading(false);
+      return;
+    }
 
-        api(path)
-            .then((result) => !cancelled && setData(result))
-            .catch((err) => !cancelled && setError(err.message))
-            .finally(() => !cancelled && setLoading(false));
+    let cancelled = false; // чтобы не обновлять состояние, если компонент уже ушёл со страницы
+    setLoading(true);
+    setError(null);
 
-        return () => {
-            cancelled = true;
-        };
-    }, [path]);
+    api(path)
+      .then((result) => !cancelled && setData(result))
+      .catch((err) => !cancelled && setError(err.message))
+      .finally(() => !cancelled && setLoading(false));
 
-    return { data, loading, error };
+    return () => {
+      cancelled = true;
+    };
+  }, [path]);
+
+  return { data, loading, error };
 }
