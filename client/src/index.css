@@ -102,3 +102,94 @@ h1 {
     transform: rotate(360deg);
   }
 }
+
+.link {
+  color: #e30613;
+}
+
+.header__user {
+  color: #999;
+}
+.header__logout {
+  background: none;
+  border: 1px solid #444;
+  color: #eee;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.header__logout:hover {
+  border-color: #e30613;
+}
+.header__nav {
+  align-items: center;
+}
+
+.auth {
+  max-width: 400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field__label {
+  font-size: 14px;
+  color: #aaa;
+}
+.field__input {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  background: #1c1c1c;
+  color: #eee;
+  font-size: 16px;
+}
+.field__input:focus {
+  outline: none;
+  border-color: #e30613;
+}
+.field__input--error {
+  border-color: #ff5c5c;
+}
+.field__error {
+  font-size: 13px;
+  color: #ff5c5c;
+}
+
+.btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.btn--primary {
+  background: #e30613;
+  color: #fff;
+}
+.btn--danger {
+  background: transparent;
+  border: 1px solid #ff5c5c;
+  color: #ff5c5c;
+}
+.btn--ghost {
+  background: transparent;
+  border: 1px solid #444;
+  color: #eee;
+}
