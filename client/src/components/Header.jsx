@@ -15,23 +15,32 @@ export default function Header() {
 
   return (
     <header className="header">
-      <Link to="/" className="header__logo">АДРЕНАЛИН</Link>
-      <nav className="header__nav">
-        <NavLink to="/" end>Каталог</NavLink>
-        {isAuth ? (
-          <>
-            <NavLink to="/profile">Мои брони</NavLink>
-            {isAdmin && <NavLink to="/admin">Админка</NavLink>}
-            <span className="header__user">{user.name}</span>
-            <button className="header__logout" onClick={handleLogout}>Выйти</button>
-          </>
-        ) : (
-          <>
-            <NavLink to="/login">Вход</NavLink>
-            <NavLink to="/register">Регистрация</NavLink>
-          </>
-        )}
-      </nav>
+      <div className="container header__row">
+        <Link to="/" className="header__logo">
+          <img src="/img/logo.webp" alt="Парк Адреналин" />
+        </Link>
+
+        <nav className="header__nav">
+          <NavLink to="/" end>Автопарк</NavLink>
+          {isAuth ? (
+            <>
+              <NavLink to="/profile">Мои брони</NavLink>
+              {isAdmin && <NavLink to="/admin">Админка</NavLink>}
+              <span className="header__user">{user.name}</span>
+              <button className="header__logout" onClick={handleLogout}>
+                Выйти
+              </button>
+            </>
+          ) : (
+            <>
+              <NavLink to="/login">Вход</NavLink>
+              <Link to="/register" className="btn btn--accent header__cta">
+                Регистрация
+              </Link>
+            </>
+          )}
+        </nav>
+      </div>
     </header>
   );
 }

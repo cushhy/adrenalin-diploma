@@ -40,19 +40,23 @@ export default function RegisterPage() {
   };
 
   return (
-    <section className="auth">
-      <h1>Регистрация</h1>
-      <form className="form" onSubmit={handleSubmit} noValidate>
-        <Input label="Имя" name="name" value={form.name} onChange={handleChange} error={errors.name} />
-        <Input label="Email" type="email" name="email" value={form.email} onChange={handleChange} error={errors.email} />
-        <Input label="Пароль" type="password" name="password" value={form.password} onChange={handleChange} error={errors.password} />
-        <Input label="Повторите пароль" type="password" name="confirm" value={form.confirm} onChange={handleChange} error={errors.confirm} />
-        {error && <p className="error">{error}</p>}
-        <Button type="submit" loading={isLoading}>Зарегистрироваться</Button>
-      </form>
-      <p>
-        Уже есть аккаунт? <Link to="/login" className="link">Войти</Link>
-      </p>
+    <section className="page container">
+      <div className="card auth">
+        <h1 className="auth__title">Регистрация</h1>
+        <form className="form" onSubmit={handleSubmit} noValidate>
+          <Input label="Имя" name="name" value={form.name} onChange={handleChange} error={errors.name} />
+          <Input label="Email" type="email" name="email" value={form.email} onChange={handleChange} error={errors.email} />
+          <Input label="Пароль" type="password" name="password" value={form.password} onChange={handleChange} error={errors.password} />
+          <Input label="Повторите пароль" type="password" name="confirm" value={form.confirm} onChange={handleChange} error={errors.confirm} />
+          {error && <p className="error">{error}</p>}
+          <Button type="submit" variant="accent" loading={isLoading}>
+            Зарегистрироваться
+          </Button>
+        </form>
+        <p className="auth__switch">
+          Уже есть аккаунт? <Link to="/login" className="link">Войти</Link>
+        </p>
+      </div>
     </section>
   );
 }

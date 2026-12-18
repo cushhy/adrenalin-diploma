@@ -3,6 +3,7 @@ import { useDispatch } from 'react-redux';
 import { Routes, Route } from 'react-router-dom';
 import { fetchMe } from './store/authSlice';
 import Header from './components/Header';
+import Footer from './components/Footer';
 import PrivateRoute from './components/PrivateRoute';
 import CatalogPage from './pages/CatalogPage';
 import CarPage from './pages/CarPage';
@@ -22,9 +23,9 @@ export default function App() {
   }, [dispatch]);
 
   return (
-    <>
+    <div className="layout">
       <Header />
-      <main className="container">
+      <main className="main">
         <Routes>
           {/* Публичные страницы */}
           <Route path="/" element={<CatalogPage />} />
@@ -71,6 +72,7 @@ export default function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
-    </>
+      <Footer />
+    </div>
   );
 }

@@ -28,17 +28,21 @@ export default function LoginPage() {
   };
 
   return (
-    <section className="auth">
-      <h1>Вход</h1>
-      <form className="form" onSubmit={handleSubmit}>
-        <Input label="Email" type="email" name="email" value={form.email} onChange={handleChange} required />
-        <Input label="Пароль" type="password" name="password" value={form.password} onChange={handleChange} required />
-        {error && <p className="error">{error}</p>}
-        <Button type="submit" loading={isLoading}>Войти</Button>
-      </form>
-      <p>
-        Нет аккаунта? <Link to="/register" className="link">Зарегистрироваться</Link>
-      </p>
+    <section className="page container">
+      <div className="card auth">
+        <h1 className="auth__title">Вход</h1>
+        <form className="form" onSubmit={handleSubmit}>
+          <Input label="Email" type="email" name="email" value={form.email} onChange={handleChange} required />
+          <Input label="Пароль" type="password" name="password" value={form.password} onChange={handleChange} required />
+          {error && <p className="error">{error}</p>}
+          <Button type="submit" variant="accent" loading={isLoading}>
+            Войти
+          </Button>
+        </form>
+        <p className="auth__switch">
+          Нет аккаунта? <Link to="/register" className="link">Зарегистрироваться</Link>
+        </p>
+      </div>
     </section>
   );
 }

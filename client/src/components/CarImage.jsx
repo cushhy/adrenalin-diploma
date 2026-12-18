@@ -1,7 +1,7 @@
-// Фото машины. Если ссылки нет — аккуратная заглушка с названием.
+// Фото машины. Если ссылки нет — заглушка с названием.
 export default function CarImage({ car, className = '' }) {
   if (car.imageUrl) {
-    return <img className={`car-image ${className}`} src={car.imageUrl} alt={car.title} />;
+    return <img className={`car-image ${className}`} src={car.imageUrl} alt={car.title} loading="lazy" />;
   }
 
   return (

@@ -16,18 +16,21 @@ export default function ProfilePage() {
   }, [dispatch]);
 
   return (
-    <section>
-      <h1>Мои брони</h1>
-      <p className="muted profile__hello">Здравствуйте, {user.name}!</p>
+    <section className="page container">
+      <h1 className="page-title">Мои брони</h1>
+      <p className="muted page-subtitle">Здравствуйте, {user.name}!</p>
 
       {status === 'loading' && <Loader />}
       {status === 'failed' && <p className="error">{error}</p>}
 
       {status === 'succeeded' &&
         (items.length === 0 ? (
-          <p>
-            Броней пока нет. <Link to="/" className="link">Выбрать машину</Link>
-          </p>
+          <div className="card empty">
+            <p>У вас пока нет броней.</p>
+            <Link to="/" className="btn btn--accent">
+              Выбрать автомобиль
+            </Link>
+          </div>
         ) : (
           <ul className="booking-list">
             {items.map((booking) => (

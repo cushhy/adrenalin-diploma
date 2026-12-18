@@ -41,9 +41,10 @@ export default function BookingForm({ car }) {
   };
 
   return (
-    <form className="form booking-form" onSubmit={handleSubmit}>
-      <h2>Забронировать</h2>
-      <div className="booking-form__dates">
+    <form className="card booking-form" onSubmit={handleSubmit}>
+      <h2 className="booking-form__title">Забронировать {car.title}</h2>
+
+      <div className="booking-form__row">
         <Input
           label="Начало аренды"
           type="date"
@@ -62,17 +63,19 @@ export default function BookingForm({ car }) {
           onChange={handleChange}
           required
         />
+
+        <div className="booking-form__total">
+          <span className="field__label">Итого</span>
+          <strong>{days > 0 ? formatPrice(total) : '—'}</strong>
+          {days > 0 && <small>{days} сут. × {formatPrice(car.pricePerDay)}</small>}
+        </div>
+
+        <Button type="submit" variant="accent" loading={loading}>
+          Забронировать
+        </Button>
       </div>
 
-      {days > 0 && (
-        <p className="booking-form__total">
-          {days} сут. × {formatPrice(car.pricePerDay)} = <strong>{formatPrice(total)}</strong>
-        </p>
-      )}
-
       {error && <p className="error">{error}</p>}
-
-      <Button type="submit" loading={loading}>Забронировать</Button>
     </form>
   );
 }
